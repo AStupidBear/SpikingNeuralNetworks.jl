@@ -63,7 +63,7 @@ bit for bit, including the connections and stimuli of such files.
 
 ```@autodocs
 Modules = [SNNModels]
-Pages   = ["utils/io.jl", "utils/io_upgrade.jl"]
+Pages   = ["utils/io.jl", "utils/io_folders.jl", "utils/io_upgrade.jl"]
 ```
 
 ## Spatial networks
@@ -92,6 +92,15 @@ Pages   = ["utils/perturbation.jl"]
 ```@autodocs
 Modules = [SNNModels]
 Pages   = ["analysis/spikes.jl", "analysis/targets.jl", "analysis/populations.jl"]
+```
+
+## Checks of the input
+
+Internal functions that check the neurons and the rates given to a model.
+
+```@autodocs
+Modules = [SNNModels]
+Pages   = ["utils/neuron_ids.jl", "stimuli/rate_checks.jl"]
 ```
 
 ## Module
