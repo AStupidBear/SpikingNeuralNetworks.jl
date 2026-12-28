@@ -40,19 +40,22 @@ SNN.set_neurons_per_thread!(0)                      # off
 
 ## Limits
 
-Milliseconds per simulated second, on an Intel Xeon w5-3425 with `neurons_per_thread = 512`:
+Milliseconds per simulated second with SNNModels 2.7.3 and Julia 1.12, on an Intel Xeon w5-3425 with
+`neurons_per_thread = 512`:
 
 | Network | Neurons | Serial | 4 threads | 8 threads |
 |---|---|---|---|---|
-| `AdEx` with STDP | 50 000 | 2574 | 962 | **701** |
-| `AdEx` with STDP | 10 000 | 370 | 256 | **239** |
-| `AdEx` with STDP, short-term plasticity and iSTDP | 10 000 | 353 | 267 | **242** |
-| `AdEx` with receptor synapses | 10 000 | 419 | 320 | **289** |
-| `Tripod` with inhibitory `IF` neurons | 4 000 + 1 000 | 461 | 350 | **340** |
-| `IF` | 50 000 | 627 | 486 | **393** |
-| `IF` | 10 000 | **102** | 135 | 128 |
-| `IF` | 2 000 | **21** | 44 | 41 |
-| 20 small `IF` populations | 15 000 in total | **1187** | 1466 | 1467 |
+| `AdEx` with STDP | 50 000 | 2800 | 974 | **713** |
+| `AdEx` with STDP | 10 000 | 384 | 253 | **246** |
+| `AdEx` with STDP and normalization | 10 000 | 405 | 274 | **264** |
+| `AdEx` with STDP, short-term plasticity and iSTDP | 10 000 | 369 | 267 | **242** |
+| `AdEx` with receptor synapses | 10 000 | 442 | 351 | **297** |
+| `Tripod` with inhibitory `IF` neurons | 4 000 + 1 000 | 482 | 412 | **377** |
+| `IF` | 50 000 | 649 | 482 | **397** |
+| `IF` | 10 000 | **105** | 135 | 125 |
+| `IF` | 2 000 | **22** | 45 | 44 |
+| 20 small `IF` populations | 15 000 in total | **1293** | 1547 | 1530 |
+| 8 densely connected `IF` populations | 6 000 in total | **1062** | 1147 | 1142 |
 
 - A population uses at most 8 cores.
 - Give the simulation its own cores. A threaded run waits for its slowest core, so another program on

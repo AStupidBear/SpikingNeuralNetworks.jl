@@ -7,7 +7,32 @@ changes (*Changed* lists breaking type or signature changes). Complete per-packa
 
 ## Unreleased
 
-Compat stays `SNNModels = "2.6"`. SNNModels 2.6.3 is the current patch release; SNNUtils 1.2.0 and SNNPlots 1.1.0 go with it.
+Compat stays `SNNModels = "2.6"`. SNNModels 2.7.3 is the current release; SNNUtils 1.2.0 and SNNPlots 1.1.0 go with it.
+
+### SNNModels 2.7.0 to 2.7.3 (2026-12-28)
+
+Correctness release. The most important changes are listed here; [`CHANGELOG.md`](https://github.com/JuliaSNN/SNNModels.jl/blob/main/CHANGELOG.md) of SNNModels has the complete list with the size of each error.
+Simulations with `Tripod`, `BallAndStick` and `AdEx` with the default receptors, positive delays and one named stimulus each are unchanged. The speed is that of 2.6.4. 2.7.1 to 2.7.3 correct the analysis functions `is_attractor_state`, `bin_spiketimes` and `find_interval_indices` and extend the tests, on Julia 1.12 and 1.13.
+
+#### Fixed
+
+- **Single-exponential synapses deliver their full charge.** `SingleExpSynapse`, `CurrentSynapse`, `IZ` and `ExtendedIF` lost one Euler step of every input. At `dt = 0.125ms` `SingleExpSynapse` now gives 1.02 times more excitation and 1.33 times more inhibition with its default time constants: tuned weights may need a new adjustment.
+- **Connectivity and delays.** `compute_connections` with `type = :gaussian` gives the connection probability that was asked for; a `delay_dist` with negative values is truncated at 0; `:LogNormal` weights with a negative `μ` are positive (use `sign = -1` for negative ones).
+- **Plasticity.** Time passes for a rule switched off with `set_LTP!(syn, false)` during `train!`; normalization, `AggregateScaling` and turnover run after all synapses; `AggregateScaling` stays within its bounds; turnover moves the exact fraction and makes no autapses.
+- **`@update`** applies `+=`, `-=`, `*=`, `/=` and `^=` and computes the dependent fields again.
+- **Analysis.** Sign of the lag in `compute_cross_correlogram`, chance level in `compute_covariance_density`, complete bins in `FanoFactor` and `asynchronous_state`, one time grid in `firing_rate` of several populations.
+- Runs at the same time in several tasks do not share their threading settings.
+
+#### Changed
+
+- Parameters that gave `NaN` or silently wrong results are an `ArgumentError` when the component is built.
+- `load_or_run` returns the stored entries on the first call too: use `.model`. Models saved with different parameters no longer share a folder.
+
+### SNNModels 2.6.4 (2026-12-23)
+
+#### Fixed
+
+- `BalancedStimulus` and `RateSpikeSynapse` reach the receptors `:r1 ... :rn` of populations with `AlphaCurrentSynapse` or `DoubleAlphaCurrentSynapse`; their input was lost.
 
 ### SNNModels 2.6.3 (2026-12-22)
 
