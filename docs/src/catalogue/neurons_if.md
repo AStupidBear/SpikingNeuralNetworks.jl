@@ -204,3 +204,12 @@ SNN.sim!([E]; duration = 100ms)
 Modules = [SNNModels]
 Pages   = ["generalized_if/if_extended.jl"]
 ```
+
+## Refractory period
+
+The refractory period and the action potential last a whole number of steps, with the same rule in every model:
+
+```@autodocs
+Modules = [SNNModels]
+Pages   = ["populations/step_rules.jl"]
+```

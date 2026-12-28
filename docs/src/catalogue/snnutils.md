@@ -55,7 +55,7 @@ SNN.sim!(; model, duration = 200ms)
 
 ```@autodocs
 Modules = [SNNUtils]
-Pages   = ["SNNUtils.jl", "stimuli/sequence/stimuli.jl", "stimuli/sequence/sequence.jl",
+Pages   = ["SNNUtils.jl", "stimuli/sequence/stimuli.jl", "stimuli/sequence/sequence.jl", "stimuli/sequence/timing.jl",
            "stimuli/sequence/sequences/word_phonemes.jl"]
 ```
 
