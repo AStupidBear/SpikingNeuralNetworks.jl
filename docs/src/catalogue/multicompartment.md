@@ -228,5 +228,5 @@ Pages   = ["multicompartment/ballandstick.jl"]
 
 ```@autodocs
 Modules = [SNNModels]
-Pages   = ["multicompartment/dendrite.jl", "multicompartment/dendneuron_parameter.jl"]
+Pages   = ["multicompartment/dendrite.jl", "multicompartment/dendneuron_parameter.jl", "populations/time_step_limits.jl"]
 ```

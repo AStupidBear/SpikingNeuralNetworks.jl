@@ -5,6 +5,77 @@ state only. Under each release, *Fixed* lists the changes that alter simulation 
 changes (*Changed* lists breaking type or signature changes). Complete per-package changelogs: `CHANGELOG.md` of SNNModels, SNNUtils, SNNPlots and CalciumSpike, and
 [`CHANGELOG_2.0.0.md`](https://github.com/JuliaSNN/SNNModels.jl/blob/main/CHANGELOG_2.0.0.md) of SNNModels (every 2.0.0 change with its migration).
 
+## Unreleased
+
+Compat stays `SNNModels = "2.6"`. SNNModels 2.7.3 is the current release; SNNUtils 1.2.0 and SNNPlots 1.1.0 go with it.
+
+### SNNModels 2.7.0 to 2.7.3 (2026-12-28)
+
+Correctness release. The most important changes are listed here; [`CHANGELOG.md`](https://github.com/JuliaSNN/SNNModels.jl/blob/main/CHANGELOG.md) of SNNModels has the complete list with the size of each error.
+Simulations with `Tripod`, `BallAndStick` and `AdEx` with the default receptors, positive delays and one named stimulus each are unchanged. The speed is that of 2.6.4. 2.7.1 to 2.7.3 correct the analysis functions `is_attractor_state`, `bin_spiketimes` and `find_interval_indices` and extend the tests, on Julia 1.12 and 1.13.
+
+#### Fixed
+
+- **Single-exponential synapses deliver their full charge.** `SingleExpSynapse`, `CurrentSynapse`, `IZ` and `ExtendedIF` lost one Euler step of every input. At `dt = 0.125ms` `SingleExpSynapse` now gives 1.02 times more excitation and 1.33 times more inhibition with its default time constants: tuned weights may need a new adjustment.
+- **Connectivity and delays.** `compute_connections` with `type = :gaussian` gives the connection probability that was asked for; a `delay_dist` with negative values is truncated at 0; `:LogNormal` weights with a negative `μ` are positive (use `sign = -1` for negative ones).
+- **Plasticity.** Time passes for a rule switched off with `set_LTP!(syn, false)` during `train!`; normalization, `AggregateScaling` and turnover run after all synapses; `AggregateScaling` stays within its bounds; turnover moves the exact fraction and makes no autapses.
+- **`@update`** applies `+=`, `-=`, `*=`, `/=` and `^=` and computes the dependent fields again.
+- **Analysis.** Sign of the lag in `compute_cross_correlogram`, chance level in `compute_covariance_density`, complete bins in `FanoFactor` and `asynchronous_state`, one time grid in `firing_rate` of several populations.
+- Runs at the same time in several tasks do not share their threading settings.
+
+#### Changed
+
+- Parameters that gave `NaN` or silently wrong results are an `ArgumentError` when the component is built.
+- `load_or_run` returns the stored entries on the first call too: use `.model`. Models saved with different parameters no longer share a folder.
+
+### SNNModels 2.6.4 (2026-12-23)
+
+#### Fixed
+
+- `BalancedStimulus` and `RateSpikeSynapse` reach the receptors `:r1 ... :rn` of populations with `AlphaCurrentSynapse` or `DoubleAlphaCurrentSynapse`; their input was lost.
+
+### SNNModels 2.6.3 (2026-12-22)
+
+Correctness release: the simulation time and the step counter are exact for any run length. Results change for runs with a `dt` that is not a power of two, for runs longer than 2097 s, for models that reset their clock and for models with `AggregateScaling`.
+Complete list with the size of each error: [`CHANGELOG.md`](https://github.com/JuliaSNN/SNNModels.jl/blob/main/CHANGELOG.md) of SNNModels.
+
+#### Fixed
+
+- **The clock is computed from the integer step counter, in `Float64`.** It was a `Float32` sum of `dt`: at `dt = 0.1ms` it was off by 0.1 ms after 1 s and 12 s after 10 min, and at every `dt` it stopped at 2097 s. Event-driven short-term plasticity, `SpikeTimeStimulus`,
+  `PoissonInterval`, `PoissonVariable`, the recorded spike times and the time axes of the records read it. At `dt = 0.125ms` below 2097 s the results are bit-identical.
+- **Periodic operations act at the right steps.** Above 2^24 steps (28 min at 0.1 ms) the `Float32` step counter merged neighbouring steps: normalisation, `AggregateScaling`, turnover and sampled records acted several times in a row or not at all.
+- **A reset of the clock does not change the past.** After `reset_time!(model)` stored spike times, records and short-term plasticity state are shifted to times at or below 0. The first spikes after a reset no longer get a wrong short-term plasticity recovery, and a `SpikeTimeStimulus` is no longer silent after a reset.
+- `AggregateScaling` keeps slow changes of its target weight (`WT` is `Float64`), `train!` with a `Float64` duration runs the same number of steps as `sim!`, and the sampling period of legacy records follows the `dt` of the run.
+
+#### Changed
+
+- **Spike times are `Float64`.** `Spiketimes` is `Vector{Vector{Float64}}`, as are the results of `spiketimes`, `isi`, `spikes_in_interval` and the other spike-train functions. `get_time` and the time given to `perturbation!` and to the rate function of `PoissonVariable` are `Float64`; `get_step` is an `Int`.
+- Who is affected and what to change: a function restricted to `Vector{Vector{Float32}}` takes `Spiketimes` instead, or is called with `spiketimes(Float32, p)`; a function restricted to `t::Float32` accepts `Float64`; a threshold compared with `t` is written in `Float64` (`0.3`, not `0.3f0`);
+  `eltype(model.time.t)` no longer gives the precision of the model, use `float_type(model.time)`. To skip or mute the spikes of a `SpikeTimeStimulus`, set `stim.next_index[1]` (`-1` mutes) after `reset_time!(model)`; writing `next_spike` has no effect.
+- Files are written in layout 3: SNNModels 2.5.0 to 2.6.2 refuse them. Files of earlier versions load.
+- No option reproduces the old results.
+
+### SNNUtils 1.2.0
+
+Requires SNNModels 2.6.3.
+
+#### Fixed
+
+- **Sequence and SpikeTimit times are `Float64`.** `sign_intervals`, `generate_sequence`, `to_sequence` and `sequence_end` added durations in `Float32`: with 62.3 ms phonemes the stimulus windows were wrong by more than half a step from 23 s on. `spiketime_parameter`, `ms_intervals` and `label_intervals`
+  rounded to `Float32`, which moved half of the spike times by more than half a step at 2100 s.
+- `score_spikes` bins the exact spike times of the population.
+
+#### Changed
+
+- `sign_intervals`, `all_intervals`, `ms_intervals`, `label_intervals`, the time rows of sequences and `to_snn_spiketimes` return `Float64`. Code that needs `Float32` converts explicitly.
+
+### SNNPlots 1.1.0
+
+#### Improved
+
+- `raster` and `raster!` accept spike trains of `Float32` or `Float64` and plot the times in `Float64`.
+- The time axis of `vecplot` is in ms, as in `raster`: the x label reads "Time (ms)".
+
 ## 2.2.1 (SpikingNeuralNetworks 2.2.1, 2026-12-22; SNNModels 2.6.2)
 
 Documentation release and deployment fix. No change of code or results. Compat stays `SNNModels = "2.6"`; SNNModels 2.6.2 is the current patch release.
