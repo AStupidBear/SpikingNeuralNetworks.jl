@@ -7,7 +7,27 @@ changes (*Changed* lists breaking type or signature changes). Complete per-packa
 
 ## Unreleased
 
-Compat stays `SNNModels = "2.6"`. SNNModels 2.7.3 is the current release; SNNUtils 1.2.0 and SNNPlots 1.1.0 go with it.
+Compat stays `SNNModels = "2.6"`: with Julia 1.12 the package manager installs SNNModels 2.7.3, with Julia 1.13 SNNModels 2.8.0. SNNUtils 1.2.0 and SNNPlots 1.1.0 go with both.
+
+### SNNModels 2.8.0
+
+Needs Julia 1.13. One network runs on several threads or MPI processes with the results of the serial run: [Partitions](partitions.md). **The results of plastic models with delays change.** Models without
+delays, and runs of `sim!` with delays, are as before, up to a few entries of the complete list in [`CHANGELOG.md`](https://github.com/JuliaSNN/SNNModels.jl/blob/main/CHANGELOG.md) of SNNModels.
+
+#### Fixed
+
+- **Plasticity follows the arrival of the presynaptic spike at the synapse.** The transmission delay delayed only the input, and the rules used the spike at its emission. Example: delay 5 ms, presynaptic spike at 20 ms, postsynaptic spike at 23 ms; the pair potentiated, now it depresses.
+- **Rewiring.** Spikes in flight are not lost or misplaced when a synapse with delays is rewired, and `vSTDPParameter` no longer reads past the end of its weights.
+
+#### Improved
+
+- `sim!` and `train!` with `parallel`, `advise`, `SNNModels.partition`, `perturbation_tests` and `shuffle_targets!`.
+
+#### Changed
+
+- A plasticity rule of a user on a synapse with a delay must declare `SNNModels.sees_arrivals`, see [Plasticity rules](catalogue/plasticity_rules.md).
+- The longest delay of a `SpikingSynapse` is 65535 steps.
+- Files are written in format 4: SNNModels 2.7.3 and earlier refuse them. Files of earlier versions load.
 
 ### SNNModels 2.7.0 to 2.7.3 (2026-12-28)
 
