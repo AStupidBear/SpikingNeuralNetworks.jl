@@ -5,9 +5,47 @@ state only. Under each release, *Fixed* lists the changes that alter simulation 
 changes (*Changed* lists breaking type or signature changes). Complete per-package changelogs: `CHANGELOG.md` of SNNModels, SNNUtils, SNNPlots and CalciumSpike, and
 [`CHANGELOG_2.0.0.md`](https://github.com/JuliaSNN/SNNModels.jl/blob/main/CHANGELOG_2.0.0.md) of SNNModels (every 2.0.0 change with its migration).
 
-## Unreleased
+## 2.3.0 (SpikingNeuralNetworks 2.3.0, 2026-12-29; SNNModels 2.6.3 to 2.8.0)
 
-Compat stays `SNNModels = "2.6"`. SNNModels 2.7.3 is the current release; SNNUtils 1.2.0 and SNNPlots 1.1.0 go with it.
+Needs SNNModels 2.8 and Julia 1.13.4 or later. With Julia 1.12 the package manager installs SpikingNeuralNetworks 2.2.1, which works with SNNModels 2.6.0 to 2.7.3.
+The functions for partitions are exported: `advise`, `gather!`, `merged_weights`, `run_partitioned!`, `mpi_transport`, `LocalPerturbation`, `perturbation_tests` and others.
+
+### SNNModels 2.8.0
+
+Needs Julia 1.13.4 or later. One network runs on several threads or MPI processes with the results of the serial run: [Partitions](partitions.md). **The results of plastic models with delays change.** Models without
+delays, and runs of `sim!` with delays, are as before, up to a few entries of the complete list in [`CHANGELOG.md`](https://github.com/JuliaSNN/SNNModels.jl/blob/main/CHANGELOG.md) of SNNModels.
+
+#### Added: partitions
+
+A network is divided into partitions. Each one owns a part of the neurons of every population, with the synapses that end on them, and runs on a thread of its own.
+
+- **`parallel` keyword of `sim!` and `train!`.** `parallel = 4` divides the model, runs it on four threads and joins it again. The model, its records, its clock and its random stream are those of the serial run. If the partitions do not support a part of the model, one warning names it and the run is serial. The default is `:off`.
+- **`advise(model)`** runs copies of the model serially and with 2, 4, 8, ... partitions, and reports how many threads and which options suit it. `parallel = advice` follows the report; `parallel = :auto` measures by itself and keeps runs below 10 s serial.
+- **Same results as the serial run**, bit for bit, for slices of at least 32 neurons that start on a multiple of 16 (the default). This holds for random input, recorded variables and plasticity.
+- **Two ways to exchange the spikes.** `exchange = :in_step` in every step, for any delay; `exchange = :block` once per smallest delay, which is faster and needs a delay on every synapse. Both work with the plasticity rules of the library.
+- **Two kinds of random streams.** `streams = :replay` makes the draws of the serial run in every partition. `streams = :independent` draws the noise of a neuron only in its partition: faster, with other spikes and the same statistics, reproducible for a seed and a number of partitions.
+- **Partitions that stay divided.** `SNNModels.partition(model, n)` gives a `PartitionedModel` for many runs in a row; `gather!` brings the state back. Until then the original model cannot be simulated, copied or saved. `assignment` chooses the partition of every neuron.
+- **Several processes and nodes** with MPI: `transport = mpi_transport()` after `using MPI`, with `exchange = :block`. Only the first process holds the model.
+- **Perturbations.** A `perturbation!` declared with `LocalPerturbation` runs in every partition. `perturbation_tests` runs several named perturbations of one model, one after the other or at the same time.
+- **Your own populations, synaptic models and rules** can be partitioned. The meaning of their fields is found automatically or declared with `partition_layout`.
+- **Limits.** Not supported: `HetRec` and the FORCE connections; with `exchange = :block` also synapses without delay, rate connections and turnover rules.
+
+#### Fixed
+
+- **Plasticity follows the arrival of the presynaptic spike at the synapse.** The transmission delay delayed only the input, and the rules used the spike at its emission. Example: delay 5 ms, presynaptic spike at 20 ms, postsynaptic spike at 23 ms; the pair potentiated, now it depresses.
+- **Rewiring.** Spikes in flight are not lost or misplaced when a synapse with delays is rewired, and `vSTDPParameter` no longer reads past the end of its weights.
+
+#### Improved
+
+- **Large networks run faster in serial runs too**, with the same results: the synapses of the next spikes are fetched from memory in advance. Networks of about 10 000 neurons change by 3 % or less.
+- No allocation per step in networks with delayed synapses that are plastic or have one delay per synapse.
+- `shuffle_targets!` is new, see its docstring.
+
+#### Changed
+
+- A plasticity rule of a user on a synapse with a delay must declare `SNNModels.sees_arrivals`, see [Plasticity rules](catalogue/plasticity_rules.md).
+- The longest delay of a `SpikingSynapse` is 65535 steps.
+- Files are written in format 4: SNNModels 2.7.3 and earlier refuse them. Files of earlier versions load.
 
 ### SNNModels 2.7.0 to 2.7.3 (2026-12-28)
 

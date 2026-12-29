@@ -1,5 +1,6 @@
 using SpikingNeuralNetworks
 using Test
+using Random
 
 @testset "SpikingNeuralNetworks" begin
     # every exported name of the umbrella module is defined
@@ -19,6 +20,29 @@ using Test
         @test getfield(SNN, name) === getfield(SNNModels, name)
     end
     @test SNN.Multipod(N = 2, param = SNN.MultipodParameter(ds = [300 * SNN.um, 200 * SNN.um, 100 * SNN.um])) isa SNNModels.Multipod{3}
+    # Partitions of SNNModels 2.8.0
+    @testset "partitions" begin
+        for name in (:advise, :ModelAdvice, :PartitionedModel, :run_partitioned!, :gather!, :merge_records!, :merged_weights,
+                     :min_delay_steps, :mpi_transport, :partition_layout, :PartitionLayout, :LocalPerturbation,
+                     :perturbation_tests, :shuffle_targets!)
+            @test name in names(SpikingNeuralNetworks)
+            @test getfield(SNN, name) === getfield(SNNModels, name)
+        end
+        # a partitioned run gives the spikes and voltages of the serial run bit for bit
+        function run_network(parallel)
+            Random.seed!(1)
+            E = SNN.IF(N = 128, name = "E")
+            EE = SNN.SpikingSynapse(E, E, :ge; conn = (p = 0.2, μ = 0.5))
+            input = SNN.Stimulus(SNN.PoissonFixed(rate = 2SNN.kHz), E, :ge)
+            model = SNN.compose(; E, EE, input, silent = true)
+            SNN.monitor!(E, [:fire])
+            SNN.sim!(model, 200SNN.ms; parallel)
+            return SNN.spiketimes(E), copy(E.v)
+        end
+        serial = run_network(:off)
+        @test sum(length, serial[1]) > 0
+        @test run_network(min(2, Threads.nthreads())) == serial
+    end
     # PoissonPopulation (SNNModels 2.6.0) and the silent, unexported alias `Poisson`
     @testset "PoissonPopulation" begin
         @test SNN.Poisson === SNN.PoissonPopulation

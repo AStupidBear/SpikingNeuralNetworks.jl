@@ -4,7 +4,8 @@
 CurrentModule = SNNModels
 ```
 
-One simulation can use several cores. Threading is **off by default**, and results are bit-identical
+One simulation can use several cores in two ways: with [partitions](partitions.md), the faster way for large networks, or with the threaded loops
+of this page. Threading is **off by default**, and results are bit-identical
 with any setting.
 
 **Use it for large networks, heavy neurons and plasticity.** Networks of simple neurons up to about

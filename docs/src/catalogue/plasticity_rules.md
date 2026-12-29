@@ -379,6 +379,17 @@ Modules = [SNNModels]
 Pages   = ["connections/sparse_plasticity.jl"]
 ```
 
+### Rules of your own on a synapse with a delay
+
+A rule must read the spikes that arrive, not those that are emitted (`c.fireJ`), and declare it with `sees_arrivals`. Without delay both are the same.
+
+```@docs
+SNNModels.sees_arrivals
+SNNModels.arriving_spikes
+SNNModels.arriving_flags
+SNNModels.seen_trace
+```
+
 ### Event-driven kernels (internal)
 
 ```@autodocs

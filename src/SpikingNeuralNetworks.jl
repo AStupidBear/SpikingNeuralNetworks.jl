@@ -78,5 +78,12 @@ module SpikingNeuralNetworks
            compact_perturbation_records!, PerturbationStore, PerturbationSpikeStore,
            clear_perturbation_records!, clear_perturbation_monitor!
 
+    ## Partitions from SNNModels (2.8.0): one network on several threads or MPI processes.
+    ## `partition` itself is not exported by SNNModels: `SNN.SNNModels.partition`.
+    export advise, ModelAdvice, PartitionedModel, run_partitioned!, gather!, merge_records!, merged_weights,
+           min_delay_steps, mpi_transport, partition_layout, PartitionLayout, LocalPerturbation, perturbation_tests
+
+    export shuffle_targets!
+
     export @update, @update!, @load_units
 end
