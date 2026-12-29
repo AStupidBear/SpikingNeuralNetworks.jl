@@ -5,7 +5,7 @@ CurrentModule = SNNModels
 ```
 
 Functions and types that the partitioned runs and the arrival of delayed spikes use internally. They can change without notice. The pages for users are
-[Partitions](partitions.md) and [Plasticity rules](catalogue/plasticity_rules.md).
+[Parallelization](parallelization.md) and [Plasticity rules](catalogue/plasticity_rules.md).
 
 ## Partitions
 
