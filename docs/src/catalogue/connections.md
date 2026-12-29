@@ -53,8 +53,13 @@ Draws ``\le 0`` are removed, so with `σ > 0` degrees can be lower than ``K``.
 ### Delays
 
 With `delay_dist`, one delay ``d_{ij}`` (ms) is drawn per synapse; the increment arrives
-``\lceil d_{ij}/dt \rceil`` steps after the spike. A delay common to all synapses without plasticity
-reads `W` at arrival.
+``\lceil d_{ij}/dt \rceil`` steps after the spike. The longest delay is 65535 steps.
+
+The delay is axonal: a plasticity rule sees the presynaptic spike when it arrives at the synapse, and the weight that is delivered is that of the
+arrival. A presynaptic spike at 20 ms with a delay of 5 ms and a postsynaptic spike at 23 ms are a pair with the presynaptic spike last. If
+you change the weights yourself during a run, call `SNNModels.expect_weight_changes!(c)` before it.
+
+[`shuffle_targets!`](@ref) rewires a synapse at random and keeps the weights.
 
 ### Example
 
@@ -297,7 +302,11 @@ SNN.sim!([E], [SNN.EmptySynapse()]; duration = 10ms)
 
 ```@autodocs
 Modules = [SNNModels]
-Pages   = ["connections/connections.jl", "connections/empty.jl", "connections/spiking_synapse.jl", "connections/multi_receptor_synapse.jl"]
+Pages   = ["connections/connections.jl", "connections/empty.jl", "connections/spiking_synapse.jl", "connections/multi_receptor_synapse.jl", "connections/shuffle_targets.jl"]
+```
+
+```@docs
+SNNModels.expect_weight_changes!
 ```
 
 ### Connectivity and sparse storage

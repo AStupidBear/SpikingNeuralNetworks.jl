@@ -27,6 +27,7 @@ equations and parameter tables; recording and plotting have their own pages.
 | Models shipped with SNNUtils | [SNNUtils models](catalogue/snnutils_models.md) |
 | `monitor!`, `record`, `getvariable`, ... | [Recordings](recordings.md) |
 | threads, flush-to-zero | [Running simulations](simulation.md) |
+| One network on several threads or processes | [Partitions](partitions.md) |
 | SNNPlots functions | [Visualization](visualization.md) |
 
 All symbols below are exported by `SNNModels`; with `using SpikingNeuralNetworks` they are
