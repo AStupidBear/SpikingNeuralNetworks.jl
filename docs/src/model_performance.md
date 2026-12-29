@@ -10,6 +10,7 @@ All times are **milliseconds of wall time per simulated second** (ms/s), unless 
   model allows it.
 - **Large plastic networks on 32 cores:** JuliaSNN and Auryn are equally fast with STDP. With short-term plasticity JuliaSNN needs 0.75 times the time of
   Auryn at 100 000 neurons. NEST needs 5 to 12 times the time of JuliaSNN, and Brian2 17 to 32 times.
+- **One core:** JuliaSNN needs 0.62 to 0.73 times the time of Auryn for a balanced network of 1000 to 10 000 neurons. For neurons with dendrites it is 3.0 to 3.5 times faster than Brian2 with its default scheme.
 - **Small networks on 32 cores:** Auryn is faster with STDP. At 10 000 neurons JuliaSNN takes 13 % longer.
 
 These are single types of network on one type of machine. Measure your own model with [`advise`](parallelization.md#Read-the-advice).
@@ -156,47 +157,79 @@ longer, and 80 processes need 88 GB instead of 10 at 100 000 neurons. More than 
 
 ## Other simulators: one core
 
-An earlier comparison on one core, with other networks. It compares SNNModels 2.0 (v2) with its predecessor 1.9.1 (v1), Auryn and Brian2.
+SNNModels 2.8.0 (Julia 1.13.5), Auryn 0.8.4 and Brian2 2.11.0 (C++ standalone), each on one thread of the same core of an Intel Xeon w5-3425, `dt = 0.1ms`, nothing recorded. Median of
+three runs, without build and compile time. JuliaSNN and Auryn use single precision, Brian2 double.
 
-- **Machine.** Intel Xeon w5-3425, Linux 6.8, Julia 1.12.6, Brian2 2.9.0 (`cpp_standalone`,
-  g++ 13.3 with Brian2's default flags), Auryn 0.8.3 (`-O3 -march=native -ffast-math`). One thread, pinned to an idle core.
+![Time by number of neurons on one core](assets/performance/one_core.png)
+
+### Balanced network
+
+Leaky integrate-and-fire neurons, 80 % excitatory, 100 inputs per neuron, current synapses of 5 ms, delay 0.8 ms. Times in ms/s:
+
+| Neurons | JuliaSNN | Auryn | Brian2 |
+|:---|---:|---:|---:|
+| 500 | 6.7 | 7.4 | **6.5** |
+| 1000 | **10.9** | 14.9 | 12.7 |
+| 2000 | **19.9** | 29.7 | 27.7 |
+| 4000 | **39.7** | 60.4 | 54.1 |
+| 6000 | **62.9** | 91.9 | 83.7 |
+| 8000 | **79.8** | 124.3 | 111.2 |
+| 10 000 | **98.6** | 157.8 | 137.2 |
+
+From 1000 neurons on, JuliaSNN needs 0.62 to 0.73 times the time of Auryn and 0.72 to 0.86 times that of Brian2. The firing rates of JuliaSNN are within 3 % of the other two
+at every size (6.7 Hz at 10 000 neurons).
+
+### Tripod network
+
+Neurons with a soma and two dendrites (`Tripod`), AMPA, NMDA and GABA receptors, 100 inputs per neuron, delay 1 ms. Auryn has no neurons with dendrites. In Brian2 the neuron is built with
+[Dendrify](https://dendrify.readthedocs.io) 2.2.0, in two versions with the same physical parameters:
+
+- **default scheme:** what Brian2 and Dendrify do if nothing else is asked for. Forward Euler for the membrane and the receptors, and Brian2's own threshold, refractory period and reset;
+- **scheme of JuliaSNN:** the same steps as in JuliaSNN. Heun method for the membrane, exact receptor update, the same exponential and the same order at a spike.
+
+| Neurons | JuliaSNN | Brian2, default | Brian2, scheme of JuliaSNN |
+|:---|---:|---:|---:|
+| 250 | **32** | 83 | 111 |
+| 500 | **56** | 171 | 220 |
+| 1000 | **101** | 339 | 445 |
+| 2000 | **195** | 685 | 899 |
+| 5000 | **525** | 1744 | 2270 |
+| 10 000 | **1180** | 3561 | 4679 |
+
+From 1000 neurons on, JuliaSNN is 3.0 to 3.5 times faster than Brian2 with its default scheme, although it does more work per step, and 4.0 to 4.6 times faster than Brian2 with the same scheme.
+
+**How much the default scheme changes the result.** One neuron with the same input for 2 s:
+
+| Brian2 against JuliaSNN | Default scheme | Scheme of JuliaSNN |
+|:---|---:|---:|
+| Spikes | 14 and 14 | 14 and 14 |
+| Shift of the spikes, median (largest) | 0.8 ms (3.7 ms) later | none |
+| Largest difference without spikes: soma | 0.31 mV | 0.0002 mV |
+| Largest difference without spikes: dendrites | 2.1 and 3.4 mV | 0.0002 mV |
+
+Two things cause the difference, found by changing one part of the scheme at a time:
+
+1. **The Euler steps of Brian2.** They give most of the difference in the dendrites. The AMPA conductance rises in 0.26 ms, less than three time steps, too fast for Euler to follow exactly.
+   This error halves when the time step is halved.
+2. **The exponential of JuliaSNN.** JuliaSNN computes `exp(x)` as `(1 + x/256)^256`, which is faster and slightly too small. It accounts for 0.17 mV at the soma and for 0.3 ms of
+   the shift of the first spike, and does not shrink with the time step. In this point the default scheme of Brian2 is the more exact one.
+
+In a network the shifts average out: from 250 to 10 000 neurons the mean rates of JuliaSNN and of both versions of Brian2 are within 1 % of each other (17.3 Hz at 10 000 neurons).
+
+Data and scripts of both networks: `validation/scaling_balanced` and `validation/dendritic_scaling` in the `JuliaSNN_publication` repository.
+
+## Earlier measurements on one core
+
+These tables are of SNNModels 2.0 (v2), its predecessor 1.9.1 (v1), Brian2 2.9.0 and Auryn 0.8.3, on the same machine with Julia 1.12.6. The tables of the balanced network and the Tripod network above are newer.
+
 - **Precision.** Julia and Auryn use `Float32`, Brian2 uses `float64`. Julia `Float64` runs are
   reported where relevant.
-- **Timing.** Median of 3 processes. Only the simulation is timed: compilation and network construction are excluded.
-- **Correctness.** Timings are only compared between runs that agree:
-  - single LIF neuron: identical spike times across the three simulators;
-  - STDP final weights: equal to within 1e-6 between v1, v2 and Brian2;
-  - balanced network: matching rate and CV-ISI distributions at N = 4000.
+- **Timing.** Median of 3 processes, one thread. Compilation and network construction are excluded.
+- **Correctness.** Timings are only compared between runs that agree: identical spike times of a single LIF neuron across the three simulators, and STDP final weights
+  equal to within 1e-6 between v1, v2 and Brian2.
+- **Larger balanced networks.** 50 000 neurons take 684 ms/s in v2, 1050 in Auryn and 961 in Brian2.
+- **Memory.** The synapse arrays take 8.3 bytes per synapse, close to Auryn's 8.5; Brian2 takes 42. Julia needs about 800 MB more for the runtime, the package code and the compiler.
 - **Data.** `validation/profilation_v1.10/perf/final_v2` in the `JuliaSNN_publication` repository.
-
-### Balanced E/I network
-
-A network of leaky integrate-and-fire neurons:
-
-- 80 % excitatory neurons, K = 100 inputs per neuron;
-- current-based synapses with a 5 ms time constant;
-- 0.8 ms delays, dt = 0.1 ms, recording off.
-
-The table gives the wall-clock time per simulated second.
-
-| N | v1 (s) | v2 (s) | Auryn (s) | Brian2 (s) | v2 ns per neuron-step |
-|:---|---:|---:|---:|---:|---:|
-| 500 | 0.0614 | 0.00697 | 0.00728 | 0.00916 | 1.40 |
-| 1 000 | 0.132 | 0.0121 | 0.0149 | 0.0157 | 1.21 |
-| 2 000 | 0.283 | 0.0218 | 0.0301 | 0.0351 | 1.09 |
-| 4 000 | 0.606 | 0.0437 | 0.0618 | 0.0590 | 1.09 |
-| 10 000 | 1.79 | 0.109 | 0.166 | 0.169 | 1.09 |
-| 20 000 | - | 0.235 | 0.359 | 0.313 | 1.17 |
-| 50 000 | - | 0.684 | 1.05 | 0.961 | 1.37 |
-
-- **v2 against v1:** v2 is 9 to 16 times faster than v1. v1 was measured only up to N = 10 000.
-- **v2 against Auryn and Brian2:** v2 is 1.0 to 1.6 times faster than Auryn and Brian2 at every size.
-- **Spike recording:** recording every spike costs v2 6 % at N = 5 000 and 1 % at N = 50 000.
-- **Memory:** the synapse arrays take 8.3 bytes per synapse, close to Auryn's 8.5. Brian2 takes 42.
-  - Julia's peak RSS has a fixed part of about 800 MB for the runtime, the package code and the JIT.
-  - Auryn and Brian2 use 26 to 212 MB in total.
-
-![Balanced E/I network](assets/performance/F1_scaling_balanced.png)
 
 ### Neuron models
 
@@ -210,10 +243,10 @@ N = 10 000 neurons with no synapses, driven into the spiking regime.
 | HH | 36.0 | 7.97 | 11.0 | 27.8 | - |
 | Izhikevich | 0.96 | 0.65 | 1.30 | 1.06 | 2.84 |
 | Morris-Lecar | 33.6 | 7.73 | 33.2 | 30.2 | - |
-| Tripod | 53.4 | 11.4 | 32.7 | - | - |
+| Tripod | 53.4 | 11.4 | 32.7 | see above | - |
 | BallAndStick | 34.6 | 7.07 | 18.4 | - | - |
 
-A dash means the model is not available in that simulator. The integration schemes of the
+A dash means the model was not measured in that simulator. The [Tripod network](#Tripod-network) is compared with Brian2 above. The integration schemes of the
 simulators differ, so the firing rates are similar but not identical: AdEx fires at 71 Hz in Julia
 and at 81 Hz in Brian2 and Auryn.
 
