@@ -9,10 +9,12 @@ changes (*Changed* lists breaking type or signature changes). Complete per-packa
 
 Needs SNNModels 2.8 and Julia 1.13.4 or later. With Julia 1.12 the package manager installs SpikingNeuralNetworks 2.2.1, which works with SNNModels 2.6.0 to 2.7.3.
 The functions for partitions are exported: `advise`, `gather!`, `merged_weights`, `run_partitioned!`, `mpi_transport`, `LocalPerturbation`, `perturbation_tests` and others.
+Documentation: the page [Parallelization](parallelization.md) explains the partitions, and [Model performance](model_performance.md) gives the times of the models and of Auryn, NEST and Brian2.
+The keyword `neurons_per_thread` still works but is obsolete: use `parallel`.
 
 ### SNNModels 2.8.0
 
-Needs Julia 1.13.4 or later. One network runs on several threads or MPI processes with the results of the serial run: [Partitions](partitions.md). **The results of plastic models with delays change.** Models without
+Needs Julia 1.13.4 or later. One network runs on several threads or MPI processes with the results of the serial run: [Parallelization](parallelization.md). **The results of plastic models with delays change.** Models without
 delays, and runs of `sim!` with delays, are as before, up to a few entries of the complete list in [`CHANGELOG.md`](https://github.com/JuliaSNN/SNNModels.jl/blob/main/CHANGELOG.md) of SNNModels.
 
 #### Added: partitions
