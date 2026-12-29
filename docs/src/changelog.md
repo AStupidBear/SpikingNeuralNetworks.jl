@@ -11,7 +11,7 @@ Compat stays `SNNModels = "2.6"`: with Julia 1.12 the package manager installs S
 
 ### SNNModels 2.8.0
 
-Needs Julia 1.13. One network runs on several threads or MPI processes with the results of the serial run: [Partitions](partitions.md). **The results of plastic models with delays change.** Models without
+Needs Julia 1.13.4 or later. One network runs on several threads or MPI processes with the results of the serial run: [Partitions](partitions.md). **The results of plastic models with delays change.** Models without
 delays, and runs of `sim!` with delays, are as before, up to a few entries of the complete list in [`CHANGELOG.md`](https://github.com/JuliaSNN/SNNModels.jl/blob/main/CHANGELOG.md) of SNNModels.
 
 #### Fixed

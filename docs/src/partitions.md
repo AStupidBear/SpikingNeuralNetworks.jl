@@ -6,7 +6,7 @@ CurrentModule = SNNModels
 
 One network can be divided into **partitions**. Each one owns a part of the neurons of every population, with the synapses that end on
 them, and runs on a thread of its own. The results are those of the serial run, bit for bit, for slices of at least 32 neurons. Partitions
-need Julia 1.13 and SNNModels 2.8.
+need Julia 1.13.4 and SNNModels 2.8.
 
 **Use them for one large network that should finish sooner.** For many small simulations, one process with one thread per simulation gives
 more simulations per hour. The threaded loops of [Threads and multicore](threads.md) are the alternative for models that partitions do not support.
