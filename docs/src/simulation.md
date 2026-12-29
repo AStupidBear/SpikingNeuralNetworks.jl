@@ -26,7 +26,7 @@ SNN.get_time(model.time)                # 2000.0 (ms): runs continue from the cu
 `sim!` and `train!` run the same step; only `train!` applies plasticity. Both accept the model
 positionally (`sim!(model, duration)`) or as a keyword (`sim!(; model, duration)`). The time step
 is the keyword `dt` (default `0.125ms`). Further keywords: `pbar = true` (progress bar), `perturbation!` (a function called before each step),
-`neurons_per_thread` and `flush_subnormals` (below).
+`parallel` and `flush_subnormals` (below).
 
 One step does, in this order:
 
@@ -149,26 +149,17 @@ A rule built in `Float32` is converted to the precision of its synapse but keeps
 `Float32` parameter object into a `Float64` population is an `ArgumentError`. A few components are
 `Float32` only (see [Known limitations](#Known-limitations)).
 
-## Threads
+## Several threads
 
-Threading is off by default. With several Julia threads (`julia -t 8`), switch it on for one run
-with a chunk size, or let the library choose:
+Start Julia with several threads (`julia -t 8`) and give the keyword `parallel`:
 
-```@example simulation
-using SpikingNeuralNetworks
-SNN.@load_units
-E = SNN.IF(N = 4000)
-drive = SNN.Stimulus(SNN.PoissonFixed(rate = 2kHz), E, :ge)
-model = SNN.compose(; E, drive, silent = true)
-
-SNN.sim!(model, 100ms; neurons_per_thread = 512)    # this run only
-SNN.set_neurons_per_thread!(0)                      # off (the default)
-nothing # hide
+<!-- norun -->
+```julia
+SNN.sim!(model, 10s; parallel = :auto)     # the library measures and chooses
+SNN.sim!(model, 10s; parallel = 4)         # four partitions on four threads
 ```
 
-Results are bit-identical for every setting. Threading does not pay for small or cheap networks:
-which parts run in parallel, how to tune it and when to use processes instead are on
-[Threads and multicore](threads.md).
+The results are those of the serial run. How it works, how to choose and what is not supported: [Parallelization](parallelization.md).
 
 ## Subnormal numbers
 

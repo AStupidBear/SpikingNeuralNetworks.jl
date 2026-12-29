@@ -103,11 +103,11 @@ save("sweep.png", fig)
 ```julia
 E64 = SNN.IF(N = 100, VFT = Vector{Float64})            # a Float64 population
 SNN.float_type(E64)                                    # Float64
-SNN.sim!(model, 100ms; neurons_per_thread = 512)       # threaded if Julia has threads
+SNN.sim!(model, 100ms; parallel = :auto)                # several threads if they pay
 ```
 
 See [Precision](../simulation.md#Precision). Whether threads pay for your model:
-[Threads and multicore](../threads.md).
+[Parallelization](../parallelization.md).
 
 ## More scripts
 

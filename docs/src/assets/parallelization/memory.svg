@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="8 34 984 424" width="984" height="424" font-family="Inter, Helvetica, Arial, sans-serif" role="img" aria-label="Memory of two partitions: own neurons, outbox, inbox, synapses">
+<defs><marker id="k" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z" fill="#111111"/></marker><marker id="r" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4L0 8z" fill="#d3200f"/></marker></defs>
+<rect x="8" y="34" width="984" height="424" fill="#fff"/>
+<text x="20" y="28" font-size="15" fill="#111111" text-anchor="start" font-weight="600">What each partition keeps, and what crosses</text>
+<rect x="20" y="46" width="420" height="372" fill="#e4e9ec" stroke="none" stroke-width="1.2"/>
+<text x="34" y="70" font-size="14" fill="#111111" text-anchor="start" font-weight="600">Partition 1</text>
+<rect x="34" y="84" width="392" height="48" fill="#fff" stroke="#111111" stroke-width="1.2"/>
+<text x="44" y="104" font-size="13" fill="#111111" text-anchor="start" font-weight="600">Its own neurons</text>
+<text x="44" y="121" font-size="12" fill="#5b656d" text-anchor="start" font-weight="400">voltage, postsynaptic traces</text>
+<rect x="34" y="146" width="392" height="58" fill="#fff" stroke="#111111" stroke-width="1.2"/>
+<text x="44" y="166" font-size="13" fill="#111111" text-anchor="start" font-weight="600">Outbox</text>
+<text x="44" y="183" font-size="12" fill="#5b656d" text-anchor="start" font-weight="400">its own spikes, by step</text>
+<rect x="34" y="222" width="392" height="58" fill="#fff" stroke="#111111" stroke-width="1.2"/>
+<text x="44" y="242" font-size="13" fill="#111111" text-anchor="start" font-weight="600">Inbox</text>
+<text x="44" y="259" font-size="12" fill="#5b656d" text-anchor="start" font-weight="400">spikes of all neurons, by step</text>
+<rect x="34" y="298" width="392" height="48" fill="#fff" stroke="#111111" stroke-width="1.2"/>
+<text x="44" y="318" font-size="13" fill="#111111" text-anchor="start" font-weight="600">Recent presynaptic spikes</text>
+<text x="44" y="335" font-size="12" fill="#5b656d" text-anchor="start" font-weight="400">step, traces, short-term strength</text>
+<rect x="34" y="360" width="392" height="48" fill="#fff" stroke="#111111" stroke-width="1.2"/>
+<text x="44" y="380" font-size="13" fill="#111111" text-anchor="start" font-weight="600">Synapses onto its neurons</text>
+<text x="44" y="397" font-size="12" fill="#5b656d" text-anchor="start" font-weight="400">weight, delay</text>
+<circle cx="338" cy="108" r="16" fill="#fff" stroke="#111111" stroke-width="1.6"/>
+<text x="338" y="112.5" font-size="13" fill="#111111" text-anchor="middle" font-weight="600">1</text>
+<circle cx="384" cy="108" r="16" fill="#fff" stroke="#111111" stroke-width="1.6"/>
+<text x="384" y="112.5" font-size="13" fill="#111111" text-anchor="middle" font-weight="600">2</text>
+<rect x="236" y="153" width="46" height="44" fill="#fff" stroke="#b9c2c9" stroke-width="1"/>
+<text x="259" y="193" font-size="12" fill="#5b656d" text-anchor="middle" font-weight="400">step 1</text>
+<rect x="282" y="153" width="46" height="44" fill="#fff" stroke="#b9c2c9" stroke-width="1"/>
+<text x="305" y="193" font-size="12" fill="#5b656d" text-anchor="middle" font-weight="400">step 2</text>
+<rect x="328" y="153" width="46" height="44" fill="#fff" stroke="#b9c2c9" stroke-width="1"/>
+<text x="351" y="193" font-size="12" fill="#5b656d" text-anchor="middle" font-weight="400">step 3</text>
+<rect x="374" y="153" width="46" height="44" fill="#fff" stroke="#b9c2c9" stroke-width="1"/>
+<text x="397" y="193" font-size="12" fill="#5b656d" text-anchor="middle" font-weight="400">step 4</text>
+<circle cx="305" cy="168" r="9" fill="#d3200f" stroke="#d3200f" stroke-width="0"/>
+<text x="305" y="172.3" font-size="12" fill="#fff" text-anchor="middle" font-weight="600">1</text>
+<circle cx="397" cy="168" r="9" fill="#d3200f" stroke="#d3200f" stroke-width="0"/>
+<text x="397" y="172.3" font-size="12" fill="#fff" text-anchor="middle" font-weight="600">1</text>
+<rect x="236" y="229" width="46" height="44" fill="#fff" stroke="#b9c2c9" stroke-width="1"/>
+<text x="259" y="269" font-size="12" fill="#5b656d" text-anchor="middle" font-weight="400">step 1</text>
+<rect x="282" y="229" width="46" height="44" fill="#fff" stroke="#b9c2c9" stroke-width="1"/>
+<text x="305" y="269" font-size="12" fill="#5b656d" text-anchor="middle" font-weight="400">step 2</text>
+<rect x="328" y="229" width="46" height="44" fill="#fff" stroke="#b9c2c9" stroke-width="1"/>
+<text x="351" y="269" font-size="12" fill="#5b656d" text-anchor="middle" font-weight="400">step 3</text>
+<rect x="374" y="229" width="46" height="44" fill="#fff" stroke="#b9c2c9" stroke-width="1"/>
+<text x="397" y="269" font-size="12" fill="#5b656d" text-anchor="middle" font-weight="400">step 4</text>
+<circle cx="305" cy="244" r="9" fill="#d3200f" stroke="#d3200f" stroke-width="0"/>
+<text x="305" y="248.3" font-size="12" fill="#fff" text-anchor="middle" font-weight="600">1</text>
+<circle cx="351" cy="244" r="9" fill="#d3200f" stroke="#d3200f" stroke-width="0"/>
+<text x="351" y="248.3" font-size="12" fill="#fff" text-anchor="middle" font-weight="600">3</text>
+<circle cx="397" cy="244" r="9" fill="#d3200f" stroke="#d3200f" stroke-width="0"/>
+<text x="397" y="248.3" font-size="12" fill="#fff" text-anchor="middle" font-weight="600">1</text>
+<rect x="560" y="46" width="420" height="372" fill="#e4e9ec" stroke="none" stroke-width="1.2"/>
+<text x="574" y="70" font-size="14" fill="#111111" text-anchor="start" font-weight="600">Partition 2</text>
+<rect x="574" y="84" width="392" height="48" fill="#fff" stroke="#111111" stroke-width="1.2"/>
+<text x="584" y="104" font-size="13" fill="#111111" text-anchor="start" font-weight="600">Its own neurons</text>
+<text x="584" y="121" font-size="12" fill="#5b656d" text-anchor="start" font-weight="400">voltage, postsynaptic traces</text>
+<rect x="574" y="146" width="392" height="58" fill="#fff" stroke="#111111" stroke-width="1.2"/>
+<text x="584" y="166" font-size="13" fill="#111111" text-anchor="start" font-weight="600">Outbox</text>
+<text x="584" y="183" font-size="12" fill="#5b656d" text-anchor="start" font-weight="400">its own spikes, by step</text>
+<rect x="574" y="222" width="392" height="58" fill="#fff" stroke="#111111" stroke-width="1.2"/>
+<text x="584" y="242" font-size="13" fill="#111111" text-anchor="start" font-weight="600">Inbox</text>
+<text x="584" y="259" font-size="12" fill="#5b656d" text-anchor="start" font-weight="400">spikes of all neurons, by step</text>
+<rect x="574" y="298" width="392" height="48" fill="#fff" stroke="#111111" stroke-width="1.2"/>
+<text x="584" y="318" font-size="13" fill="#111111" text-anchor="start" font-weight="600">Recent presynaptic spikes</text>
+<text x="584" y="335" font-size="12" fill="#5b656d" text-anchor="start" font-weight="400">step, traces, short-term strength</text>
+<rect x="574" y="360" width="392" height="48" fill="#fff" stroke="#111111" stroke-width="1.2"/>
+<text x="584" y="380" font-size="13" fill="#111111" text-anchor="start" font-weight="600">Synapses onto its neurons</text>
+<text x="584" y="397" font-size="12" fill="#5b656d" text-anchor="start" font-weight="400">weight, delay</text>
+<circle cx="878" cy="108" r="16" fill="#fff" stroke="#111111" stroke-width="1.6"/>
+<text x="878" y="112.5" font-size="13" fill="#111111" text-anchor="middle" font-weight="600">3</text>
+<circle cx="924" cy="108" r="16" fill="#fff" stroke="#111111" stroke-width="1.6"/>
+<text x="924" y="112.5" font-size="13" fill="#111111" text-anchor="middle" font-weight="600">4</text>
+<rect x="776" y="153" width="46" height="44" fill="#fff" stroke="#b9c2c9" stroke-width="1"/>
+<text x="799" y="193" font-size="12" fill="#5b656d" text-anchor="middle" font-weight="400">step 1</text>
+<rect x="822" y="153" width="46" height="44" fill="#fff" stroke="#b9c2c9" stroke-width="1"/>
+<text x="845" y="193" font-size="12" fill="#5b656d" text-anchor="middle" font-weight="400">step 2</text>
+<rect x="868" y="153" width="46" height="44" fill="#fff" stroke="#b9c2c9" stroke-width="1"/>
+<text x="891" y="193" font-size="12" fill="#5b656d" text-anchor="middle" font-weight="400">step 3</text>
+<rect x="914" y="153" width="46" height="44" fill="#fff" stroke="#b9c2c9" stroke-width="1"/>
+<text x="937" y="193" font-size="12" fill="#5b656d" text-anchor="middle" font-weight="400">step 4</text>
+<circle cx="891" cy="168" r="9" fill="#d3200f" stroke="#d3200f" stroke-width="0"/>
+<text x="891" y="172.3" font-size="12" fill="#fff" text-anchor="middle" font-weight="600">3</text>
+<rect x="776" y="229" width="46" height="44" fill="#fff" stroke="#b9c2c9" stroke-width="1"/>
+<text x="799" y="269" font-size="12" fill="#5b656d" text-anchor="middle" font-weight="400">step 1</text>
+<rect x="822" y="229" width="46" height="44" fill="#fff" stroke="#b9c2c9" stroke-width="1"/>
+<text x="845" y="269" font-size="12" fill="#5b656d" text-anchor="middle" font-weight="400">step 2</text>
+<rect x="868" y="229" width="46" height="44" fill="#fff" stroke="#b9c2c9" stroke-width="1"/>
+<text x="891" y="269" font-size="12" fill="#5b656d" text-anchor="middle" font-weight="400">step 3</text>
+<rect x="914" y="229" width="46" height="44" fill="#fff" stroke="#b9c2c9" stroke-width="1"/>
+<text x="937" y="269" font-size="12" fill="#5b656d" text-anchor="middle" font-weight="400">step 4</text>
+<circle cx="845" cy="244" r="9" fill="#d3200f" stroke="#d3200f" stroke-width="0"/>
+<text x="845" y="248.3" font-size="12" fill="#fff" text-anchor="middle" font-weight="600">1</text>
+<circle cx="891" cy="244" r="9" fill="#d3200f" stroke="#d3200f" stroke-width="0"/>
+<text x="891" y="248.3" font-size="12" fill="#fff" text-anchor="middle" font-weight="600">3</text>
+<circle cx="937" cy="244" r="9" fill="#d3200f" stroke="#d3200f" stroke-width="0"/>
+<text x="937" y="248.3" font-size="12" fill="#fff" text-anchor="middle" font-weight="600">1</text>
+<path d="M320 204L320 221" stroke="#d3200f" stroke-width="1.4" fill="none" marker-end="url(#r)"/>
+<path d="M130 280L130 297" stroke="#111111" stroke-width="1.4" fill="none" marker-end="url(#k)"/>
+<path d="M130 346L130 359" stroke="#111111" stroke-width="1.4" fill="none" marker-end="url(#k)"/>
+<path d="M130 132L130 145" stroke="#d3200f" stroke-width="1.4" fill="none" marker-end="url(#r)"/>
+<path d="M426 384 H433 V108 H428" stroke="#111111" stroke-width="1.4" fill="none" marker-end="url(#k)"/>
+<path d="M860 204L860 221" stroke="#d3200f" stroke-width="1.4" fill="none" marker-end="url(#r)"/>
+<path d="M670 280L670 297" stroke="#111111" stroke-width="1.4" fill="none" marker-end="url(#k)"/>
+<path d="M670 346L670 359" stroke="#111111" stroke-width="1.4" fill="none" marker-end="url(#k)"/>
+<path d="M670 132L670 145" stroke="#d3200f" stroke-width="1.4" fill="none" marker-end="url(#r)"/>
+<path d="M966 384 H973 V108 H968" stroke="#111111" stroke-width="1.4" fill="none" marker-end="url(#k)"/>
+<path d="M426 175 C480 175 500 251 572 251" stroke="#d3200f" stroke-width="2.2" fill="none" marker-end="url(#r)"/>
+<path d="M574 175 C520 175 500 251 428 251" stroke="#d3200f" stroke-width="2.2" fill="none" marker-end="url(#r)"/>
+<text x="500" y="150" font-size="12" fill="#d3200f" text-anchor="middle" font-weight="600">neuron numbers,</text>
+<text x="500" y="165" font-size="12" fill="#d3200f" text-anchor="middle" font-weight="600">nothing else</text>
+<text x="500" y="330" font-size="12" fill="#5b656d" text-anchor="middle" font-weight="400">Input and learning</text>
+<text x="500" y="346" font-size="12" fill="#5b656d" text-anchor="middle" font-weight="400">stay inside</text>
+<text x="500" y="362" font-size="12" fill="#5b656d" text-anchor="middle" font-weight="400">the partition</text>
+<text x="500" y="444" font-size="12" fill="#5b656d" text-anchor="middle" font-weight="400">On one machine nothing is copied: a thread reads the outbox of the other partitions as its inbox.</text>
+</svg>
