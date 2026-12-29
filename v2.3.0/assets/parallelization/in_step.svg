@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="8 438 984 182" width="984" height="182" font-family="Inter, Helvetica, Arial, sans-serif" role="img" aria-label="Exchange of spike lists in every step">
+<defs><marker id="k" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z" fill="#111111"/></marker><marker id="r" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4L0 8z" fill="#d3200f"/></marker></defs>
+<rect x="8" y="438" width="984" height="182" fill="#fff"/>
+<text x="20" y="456" font-size="15" fill="#111111" text-anchor="start" font-weight="600">Exchange in every step: any delay, also zero</text>
+<text x="200.0" y="484" font-size="12" fill="#5b656d" text-anchor="middle" font-weight="400">step 1</text>
+<text x="300.0" y="484" font-size="12" fill="#5b656d" text-anchor="middle" font-weight="400">step 2</text>
+<text x="400.0" y="484" font-size="12" fill="#5b656d" text-anchor="middle" font-weight="400">step 3</text>
+<text x="500.0" y="484" font-size="12" fill="#5b656d" text-anchor="middle" font-weight="400">step 4</text>
+<text x="600.0" y="484" font-size="12" fill="#5b656d" text-anchor="middle" font-weight="400">step 5</text>
+<text x="700.0" y="484" font-size="12" fill="#5b656d" text-anchor="middle" font-weight="400">step 6</text>
+<text x="800.0" y="484" font-size="12" fill="#5b656d" text-anchor="middle" font-weight="400">step 7</text>
+<text x="900.0" y="484" font-size="12" fill="#5b656d" text-anchor="middle" font-weight="400">step 8</text>
+<text x="20" y="518" font-size="13" fill="#111111" text-anchor="start" font-weight="400">Partition 1</text>
+<text x="20" y="564" font-size="13" fill="#111111" text-anchor="start" font-weight="400">Partition 2</text>
+<rect x="152" y="498" width="38" height="32" fill="#e4e9ec" stroke="#111111" stroke-width="1"/>
+<rect x="208" y="498" width="38" height="32" fill="#fff" stroke="#111111" stroke-width="1"/>
+<text x="171" y="518" font-size="13" fill="#111111" text-anchor="middle" font-weight="600">N</text>
+<text x="227" y="518" font-size="13" fill="#111111" text-anchor="middle" font-weight="600">S</text>
+<rect x="152" y="544" width="38" height="32" fill="#e4e9ec" stroke="#111111" stroke-width="1"/>
+<rect x="208" y="544" width="38" height="32" fill="#fff" stroke="#111111" stroke-width="1"/>
+<text x="171" y="564" font-size="13" fill="#111111" text-anchor="middle" font-weight="600">N</text>
+<text x="227" y="564" font-size="13" fill="#111111" text-anchor="middle" font-weight="600">S</text>
+<rect x="196" y="494" width="6" height="86" fill="#d3200f" stroke="none" stroke-width="1.2"/>
+<rect x="252" y="498" width="38" height="32" fill="#e4e9ec" stroke="#111111" stroke-width="1"/>
+<rect x="308" y="498" width="38" height="32" fill="#fff" stroke="#111111" stroke-width="1"/>
+<rect x="252" y="544" width="38" height="32" fill="#e4e9ec" stroke="#111111" stroke-width="1"/>
+<rect x="308" y="544" width="38" height="32" fill="#fff" stroke="#111111" stroke-width="1"/>
+<rect x="296" y="494" width="6" height="86" fill="#d3200f" stroke="none" stroke-width="1.2"/>
+<rect x="352" y="498" width="38" height="32" fill="#e4e9ec" stroke="#111111" stroke-width="1"/>
+<rect x="408" y="498" width="38" height="32" fill="#fff" stroke="#111111" stroke-width="1"/>
+<rect x="352" y="544" width="38" height="32" fill="#e4e9ec" stroke="#111111" stroke-width="1"/>
+<rect x="408" y="544" width="38" height="32" fill="#fff" stroke="#111111" stroke-width="1"/>
+<rect x="396" y="494" width="6" height="86" fill="#d3200f" stroke="none" stroke-width="1.2"/>
+<rect x="452" y="498" width="38" height="32" fill="#e4e9ec" stroke="#111111" stroke-width="1"/>
+<rect x="508" y="498" width="38" height="32" fill="#fff" stroke="#111111" stroke-width="1"/>
+<rect x="452" y="544" width="38" height="32" fill="#e4e9ec" stroke="#111111" stroke-width="1"/>
+<rect x="508" y="544" width="38" height="32" fill="#fff" stroke="#111111" stroke-width="1"/>
+<rect x="496" y="494" width="6" height="86" fill="#d3200f" stroke="none" stroke-width="1.2"/>
+<rect x="552" y="498" width="38" height="32" fill="#e4e9ec" stroke="#111111" stroke-width="1"/>
+<rect x="608" y="498" width="38" height="32" fill="#fff" stroke="#111111" stroke-width="1"/>
+<rect x="552" y="544" width="38" height="32" fill="#e4e9ec" stroke="#111111" stroke-width="1"/>
+<rect x="608" y="544" width="38" height="32" fill="#fff" stroke="#111111" stroke-width="1"/>
+<rect x="596" y="494" width="6" height="86" fill="#d3200f" stroke="none" stroke-width="1.2"/>
+<rect x="652" y="498" width="38" height="32" fill="#e4e9ec" stroke="#111111" stroke-width="1"/>
+<rect x="708" y="498" width="38" height="32" fill="#fff" stroke="#111111" stroke-width="1"/>
+<rect x="652" y="544" width="38" height="32" fill="#e4e9ec" stroke="#111111" stroke-width="1"/>
+<rect x="708" y="544" width="38" height="32" fill="#fff" stroke="#111111" stroke-width="1"/>
+<rect x="696" y="494" width="6" height="86" fill="#d3200f" stroke="none" stroke-width="1.2"/>
+<rect x="752" y="498" width="38" height="32" fill="#e4e9ec" stroke="#111111" stroke-width="1"/>
+<rect x="808" y="498" width="38" height="32" fill="#fff" stroke="#111111" stroke-width="1"/>
+<rect x="752" y="544" width="38" height="32" fill="#e4e9ec" stroke="#111111" stroke-width="1"/>
+<rect x="808" y="544" width="38" height="32" fill="#fff" stroke="#111111" stroke-width="1"/>
+<rect x="796" y="494" width="6" height="86" fill="#d3200f" stroke="none" stroke-width="1.2"/>
+<rect x="852" y="498" width="38" height="32" fill="#e4e9ec" stroke="#111111" stroke-width="1"/>
+<rect x="908" y="498" width="38" height="32" fill="#fff" stroke="#111111" stroke-width="1"/>
+<rect x="852" y="544" width="38" height="32" fill="#e4e9ec" stroke="#111111" stroke-width="1"/>
+<rect x="908" y="544" width="38" height="32" fill="#fff" stroke="#111111" stroke-width="1"/>
+<rect x="896" y="494" width="6" height="86" fill="#d3200f" stroke="none" stroke-width="1.2"/>
+<text x="150" y="600" font-size="12" fill="#5b656d" text-anchor="start" font-weight="400">N: update neurons.   S: deliver input and learn.</text>
+<rect x="490" y="590" width="6" height="13" fill="#d3200f" stroke="none" stroke-width="1.2"/>
+<text x="502" y="600" font-size="12" fill="#5b656d" text-anchor="start" font-weight="400">wait for all partitions, exchange spikes</text>
+</svg>
