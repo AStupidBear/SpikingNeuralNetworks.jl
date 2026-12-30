@@ -12,4 +12,4 @@ Simulate networks of spiking neurons in Julia. Install with `] add SpikingNeural
 with [Getting started](https://juliasnn.github.io/SpikingNeuralNetworks.jl/dev/getting_started/).
 
 Upgrading from version 1: see
-[What changes from v1 to v2](https://juliasnn.github.io/SpikingNeuralNetworks.jl/dev/#What-changes-from-v1-to-v2).
+the [changelog of 2.0.0](https://juliasnn.github.io/SpikingNeuralNetworks.jl/dev/changelog/).
